@@ -2166,6 +2166,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     margin-inline-start:auto;background:var(--extra-marker_color);
   }
   .win:is(.mode-current,.preview-selection) #currentHeading{font:var(--current-heading-font,var(--document-heading-1-font))}
+  #currentHeading.no-heading-rule{box-shadow:none}
   .win:is(.mode-current,.preview-selection) #currentSelection{background:var(--background-info_active_background-color)}
   .preview-selection .tb-strip:has(.current-style[aria-expanded=&quot;true&quot;]){position:relative;z-index:2;overflow:visible}
   .preview-selection .style-dd{background:transparent;font-family:inherit}
@@ -2989,6 +2990,12 @@ const showPreviewSelection = () =&gt; st.reading
   : st.layout !== &#x27;current&#x27; || st.mode !== &#x27;current&#x27;;
 const activeTextStyle = () =&gt; showPreviewSelection() ? &#x27;previewTextStyle&#x27; : &#x27;textStyle&#x27;;
 
+function updateCurrentHeadingStyle(style) {
+  const heading = $(&#x27;currentHeading&#x27;);
+  heading.style.setProperty(&#x27;--current-heading-font&#x27;, currentTextStyles[style][2]);
+  heading.classList.toggle(&#x27;no-heading-rule&#x27;, style !== 0);
+}
+
 function render(){
   const win=$(&#x27;win&#x27;), strip=$(&#x27;strip&#x27;), sheetTb=$(&#x27;sheetTb&#x27;), scroll=$(&#x27;scroll&#x27;);
   const scrollTop=scroll.scrollTop;
@@ -3053,7 +3060,7 @@ function render(){
   const floating = $(&#x27;currentFloating&#x27;);
   const previewSelection = showPreviewSelection();
   win.classList.toggle(&#x27;preview-selection&#x27;, previewSelection);
-  $(&#x27;currentHeading&#x27;).style.setProperty(&#x27;--current-heading-font&#x27;, currentTextStyles[st[activeTextStyle()]][2]);
+  updateCurrentHeadingStyle(st[activeTextStyle()]);
   const showFloating = !reader &amp;&amp; st.layout === &#x27;current&#x27; &amp;&amp; !st.previewLayout;
   floating.classList.toggle(&#x27;hidden&#x27;, !showFloating);
   floating.innerHTML = showFloating ? currentFloatingToolbar() : &#x27;&#x27;;
@@ -3194,8 +3201,8 @@ scope.addEventListener(&#x27;click&#x27;, event =&gt; {
   if (!option) return;
   const style = Number(option.dataset.textStyle);
   st[activeTextStyle()] = style;
-  const [label, , font] = currentTextStyles[style];
-  $(&#x27;currentHeading&#x27;).style.setProperty(&#x27;--current-heading-font&#x27;, font);
+  const [label] = currentTextStyles[style];
+  updateCurrentHeadingStyle(style);
   for (const labelElement of scope.querySelectorAll(&#x27;.current-style &gt; span&#x27;)) labelElement.textContent = label;
   for (const choice of scope.querySelectorAll(&#x27;[data-text-style]&#x27;)) {
     choice.setAttribute(&#x27;aria-pressed&#x27;, Number(choice.dataset.textStyle) === style);
