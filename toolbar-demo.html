@@ -2921,6 +2921,7 @@ function positionCurrentFloatingToolbar() {
   const scroll = $(&#x27;scroll&#x27;);
   const viewport = scroll.getBoundingClientRect();
   const scale = viewport.width / scroll.offsetWidth;
+  if (!Number.isFinite(scale) || scale &lt;= 0) return;
   const selection = $(&#x27;currentSelection&#x27;).getBoundingClientRect();
   const left = (selection.left - viewport.left) / scale - toolbar.offsetWidth / 2;
   toolbar.style.left = `${Math.max(8, left)}px`;
@@ -3242,6 +3243,11 @@ $(&#x27;tocArrow&#x27;).onclick = () =&gt; {
 };
 $(&#x27;widArrow&#x27;).onclick = () =&gt; { st.widPinned=!st.widPinned; render(); };
 scope.querySelector(&#x27;#railR .it[data-tip=&quot;Добавить&quot;]&#x27;).onclick = () =&gt; { st.widPinned=true; render(); };
+
+// Пересчитываем привязку, когда лист впервые получает размеры после монтирования.
+new ResizeObserver(() =&gt; {
+  if ($(&#x27;win&#x27;).classList.contains(&#x27;mode-current&#x27;)) positionCurrentFloatingToolbar();
+}).observe($(&#x27;scroll&#x27;));
 
 render();
 
