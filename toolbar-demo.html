@@ -2445,7 +2445,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ftb .toolbar-cloud{height:var(--toolbar-cloud-height);gap:var(--toolbar-cloud-inset);padding:var(--toolbar-cloud-inset);border-radius:14px;background:var(--tb)}
   .ftb .toolbar-cloud:not(:has(&gt; :not(.cut))){display:none}
   .ftb .toolbar-cloud.merged{gap:var(--command-gap);padding-inline:6px}
-  .mode-grey .ftb.with-backing &gt; .toolbar-cloud.merged{padding-inline-start:var(--offset-offset_m,12px)}
   .ftb.with-backing &gt; .sep{
     margin-inline:calc(var(--command-gap) - var(--toolbar-cloud-gap) - var(--toolbar-cloud-inset))
   }
@@ -2459,6 +2458,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     padding:var(--cloud-padding);
     border-radius:calc(var(--border-radius-border-radius_m,12px) + var(--cloud-padding));
   }
+  .mode-grey .ftb.with-backing &gt; .toolbar-cloud.merged{padding-inline-start:var(--offset-offset_m,12px)}
   .mode-grey .ftb.with-backing:not(:has(.collapse-b)) &gt; .toolbar-cloud &gt; .sep{display:none}
   .mode-grey .toolbar-cloud .style-dd{left:0;margin-bottom:0}
 
