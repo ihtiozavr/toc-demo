@@ -2816,9 +2816,9 @@ ICONS.help = &#x27;&lt;path d=&quot;M4.26 12.3819C4.75718 12.3385 5.23633 12.579
 
 const AVATAR = &#x27;data:image/svg+xml;utf8,&#x27; + encodeURIComponent(&#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect width=&quot;24&quot; height=&quot;24&quot; fill=&quot;#D5D3DF&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;9.5&quot; r=&quot;4.2&quot; fill=&quot;#8F8CA6&quot;/&gt;&lt;path d=&quot;M3.5 24c.6-5 4.1-8 8.5-8s7.9 3 8.5 8z&quot; fill=&quot;#8F8CA6&quot;/&gt;&lt;/svg&gt;&#x27;);
 const VB32 = new Set([&#x27;color&#x27;,&#x27;marker&#x27;,&#x27;align&#x27;,&#x27;close&#x27;]);
-const ic = (name, px=24, color) =&gt; {
+const ic = (name, px=24, color, viewBox) =&gt; {
   const vb = VB32.has(name) ? 32 : 24;
-  return `&lt;svg width=&quot;${px}&quot; height=&quot;${px}&quot; viewBox=&quot;0 0 ${vb} ${vb}&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;${color?` style=&quot;color:${color}&quot;`:&#x27;&#x27;}&gt;${ICONS[name]}&lt;/svg&gt;`;
+  return `&lt;svg width=&quot;${px}&quot; height=&quot;${px}&quot; viewBox=&quot;${viewBox ?? `0 0 ${vb} ${vb}`}&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;${color?` style=&quot;color:${color}&quot;`:&#x27;&#x27;}&gt;${ICONS[name]}&lt;/svg&gt;`;
 };
 const btn = (name, tip, cls=&#x27;&#x27;, px=24) =&gt; `&lt;button class=&quot;ib ${cls}&quot; data-tip=&quot;${tip}&quot;&gt;${ic(name, px)}&lt;/button&gt;`;
 
@@ -2872,8 +2872,8 @@ const currentInsert = [
 const currentMore = [&#x27;more&#x27;,&#x27;Открыть меню&#x27;];
 const currentVoice = [&#x27;waveform&#x27;,&#x27;Диктовка&#x27;];
 
-const currentTool = ([icon, label, size = 24], extra = &#x27;&#x27;) =&gt;
-  `&lt;button type=&quot;button&quot; class=&quot;ib${extra}&quot; aria-label=&quot;${label}&quot; data-tip=&quot;${label}&quot;${icon === &#x27;B&#x27; ? &#x27; aria-pressed=&quot;true&quot;&#x27; : &#x27;&#x27;}&gt;${ic(icon, size)}&lt;/button&gt;`;
+const currentTool = ([icon, label, size = 24, viewBox], extra = &#x27;&#x27;) =&gt;
+  `&lt;button type=&quot;button&quot; class=&quot;ib${extra}&quot; aria-label=&quot;${label}&quot; data-tip=&quot;${label}&quot;${icon === &#x27;B&#x27; ? &#x27; aria-pressed=&quot;true&quot;&#x27; : &#x27;&#x27;}&gt;${ic(icon, size, undefined, viewBox)}&lt;/button&gt;`;
 const currentGroup = tools =&gt; `&lt;div class=&quot;grp&quot;&gt;${tools}&lt;/div&gt;`;
 const currentSeparator = &#x27;&lt;span class=&quot;sep&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&#x27;;
 const currentStyleControl = (floating, triggerClass = &#x27;current-style&#x27;, icon = &#x27;&#x27;) =&gt; {
@@ -2908,10 +2908,13 @@ function currentToolbar() {
 }
 
 function currentFloatingToolbar() {
+  // В SVG 32×32 контуры из макета 24×24 сдвинуты на 4 px по каждой оси.
+  const colors = st.mode === &#x27;current&#x27; ? currentColors
+    : currentColors.map(([icon, label]) =&gt; [icon, label, 24, &#x27;4 4 24 24&#x27;]);
   return [
     currentStyleControl(true),
     currentFormats.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
-    currentColors.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
+    colors.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
     [[&#x27;link&#x27;,&#x27;Ссылка&#x27;], currentVoice, currentMore].map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
   ].join(currentSeparator);
 }
