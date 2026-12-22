@@ -2321,13 +2321,12 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ftb .sep{width:17px;height:24px;flex:0 0 17px;display:flex;justify-content:center}
   .ftb .sep i{display:block;width:1px;height:24px;background:rgba(0,0,0,.04)}
   .mode-grey .ftb .sep i{background:rgba(0,0,0,.08)}
-  .win:not(.mode-current) .ftb .sep,.htb.round:not([data-current]) .sep{
+  .win:not(.mode-current) .ftb .sep{
     display:grid;place-items:center;flex:none;width:5px;height:28px;pointer-events:none
   }
-  .win:not(.mode-current) .ftb .sep i,.htb.round:not([data-current]) .sep i{
+  .win:not(.mode-current) .ftb .sep i{
     display:block;width:1px;height:20px;background:var(--extra-separator_color)
   }
-  .htb.round:not([data-current]) .sep{margin-inline:calc(-1 * var(--toolbar-cloud-inset))}
   .ftb .insert-tools:not(:has(&gt; :not(.cut))),
   .win:not(.mode-current) .ftb .insert-tools:not(:has(&gt; :not(.cut))) + .sep{display:none}
   .ftb .grp{display:flex;align-items:center;gap:10px}
@@ -2976,10 +2975,9 @@ function headerToolbar(color, plain = false){
   const mid = [&#x27;ul&#x27;,&#x27;ol&#x27;,&#x27;check&#x27;,&#x27;link&#x27;,&#x27;cols&#x27;,&#x27;table&#x27;,&#x27;emoji&#x27;,&#x27;info&#x27;,&#x27;more&#x27;];
   const tips = {ul:&#x27;Маркированный список&#x27;,ol:&#x27;Нумерованный список&#x27;,check:&#x27;Чек-лист&#x27;,link:&#x27;Ссылка&#x27;,cols:&#x27;Колонки&#x27;,table:&#x27;Таблица&#x27;,emoji:&#x27;Эмодзи&#x27;,info:&#x27;Инфоблок&#x27;,more:&#x27;Ещё&#x27;};
   const tone = color === &#x27;grey&#x27; ? &#x27; softgrey&#x27; : color === &#x27;none&#x27; ? &#x27; softwhite&#x27; : &#x27;&#x27;;
-  const divider = st.mode === &#x27;current&#x27; ? &#x27;&#x27; : toolbarDivider();
   return `&lt;div class=&quot;htb round soft${tone}${plain ? &#x27; plain&#x27; : &#x27;&#x27;}&quot;${st.mode === &#x27;current&#x27; ? &#x27; data-current&#x27; : &#x27;&#x27;}&gt;
-      &lt;div class=&quot;part&quot;&gt;${showPreviewSelection() ? currentStyleControl(false, &#x27;ib current-style&#x27;, &#x27;Aa&#x27;) : btn(&#x27;Aa&#x27;,&#x27;Стиль текста&#x27;)}${btn(&#x27;T&#x27;,&#x27;Форматирование&#x27;)}&lt;/div&gt;${divider}
-      &lt;div class=&quot;part&quot;&gt;${mid.map(k=&gt;btn(k,tips[k])).join(&#x27;&#x27;)}&lt;/div&gt;${divider}
+      &lt;div class=&quot;part&quot;&gt;${showPreviewSelection() ? currentStyleControl(false, &#x27;ib current-style&#x27;, &#x27;Aa&#x27;) : btn(&#x27;Aa&#x27;,&#x27;Стиль текста&#x27;)}${btn(&#x27;T&#x27;,&#x27;Форматирование&#x27;)}&lt;/div&gt;
+      &lt;div class=&quot;part&quot;&gt;${mid.map(k=&gt;btn(k,tips[k])).join(&#x27;&#x27;)}&lt;/div&gt;
       &lt;div class=&quot;part&quot;&gt;${btn(&#x27;ai&#x27;,&#x27;Нейросеть&#x27;)}${btn(&#x27;mic&#x27;,&#x27;Диктовка&#x27;)}&lt;/div&gt;
       ${toolbarToggle()}
     &lt;/div&gt;`;
