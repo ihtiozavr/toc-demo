@@ -2169,7 +2169,27 @@ html&gt;body{padding:0}&lt;/style&gt;
   .win:is(.mode-current,.preview-selection) #currentSelection{background:var(--background-info_active_background-color)}
   .preview-selection .tb-strip:has(.current-style[aria-expanded=&quot;true&quot;]){position:relative;z-index:2;overflow:visible}
   .preview-selection .style-dd{background:transparent;font-family:inherit}
-  .mode-grey:not([data-layout]) .ftb:not(.with-backing) &gt; .style-control{left:-12px}
+  .win:is(.mode-grey,.mode-header){
+    --editor-toolbar-height:44px;
+    --command-gap:var(--offset-offset_2xs,4px);
+    --toolbar-padding:var(--offset-offset_xs,6px);
+  }
+  .mode-header .sheet-tb,.mode-grey .tb-strip:not(:has(.with-backing)){
+    padding:var(--toolbar-padding) 0 var(--toolbar-padding) var(--toolbar-padding);
+  }
+  .win .ftb:not(.with-backing),.win .ftb .grp:not(.toolbar-cloud),.win .htb.round .part{gap:var(--command-gap)}
+  .win .ftb .sep,.win:not(.mode-current) .current-floating .sep{display:none}
+  .win:not(.mode-current) .current-floating{
+    height:auto;padding:var(--toolbar-cloud-inset);gap:var(--toolbar-cloud-inset);
+    border-color:color-mix(in srgb,var(--border-info_border-color) 20%,transparent);
+    border-radius:14px;
+    box-shadow:0 0 var(--blur-shadow-blur_c,8px) var(--color-shadow-color_c,#0000000f);
+  }
+  .win:not(.mode-current) .current-floating :is(.ib,.current-style){
+    padding:var(--command-gap);border-radius:var(--border-radius-border-radius_m,12px);
+  }
+  .win:not(.mode-current) .current-floating .ib{width:32px;color:var(--ico)}
+  .win:not(.mode-current) .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
   .icon-style-control .preview-style-menu{left:0}
   .preview-selection .ib.current-style svg{color:inherit;transform:none}
   .ib.round{border-radius:100px}
@@ -3089,48 +3109,10 @@ settingsCard.innerHTML = `
       ${toolbarSwitch(&#x27;backing&#x27;,&#x27;Подложка&#x27;)}
     &lt;/div&gt;
   &lt;/div&gt;`;
-const layoutChoices = document.createElement(&#x27;section&#x27;);
-layoutChoices.id = &#x27;layoutChoices&#x27;;
-const readingOptions = [
-  { id:&#x27;white&#x27;, title:&#x27;Всё на белом фоне&#x27; },
-  { id:&#x27;header&#x27;, title:&#x27;С шапкой&#x27; }
-];
-const layoutControl = DemoFrame.mountScenarioGroup(layoutChoices, {
-  scenarios: [
-    { id:&#x27;current&#x27;, title:&#x27;Как сейчас&#x27; },
-    { group:&#x27;Режим редактирования&#x27;, items:
-      [&#x27;01&#x27;, &#x27;02&#x27;, &#x27;03.1&#x27;, &#x27;03.2&#x27;].map(id =&gt; ({ id, title: id.slice(1) }))
-    },
-    { group:&#x27;Режим чтения&#x27;, items:readingOptions }
-  ],
-  value: { scenario:st.layout },
-  onChange: ({ scenario }) =&gt; {
-    st.previewLayout = true;
-    const isReading = readingOptions.some(({ id }) =&gt; id === scenario);
-    st.reading = isReading ? scenario : null;
-    if (!isReading) st.layout = scenario;
-    render();
-  }
-});
-layoutChoices.setAttribute(&#x27;role&#x27;,&#x27;radiogroup&#x27;);
-layoutChoices.setAttribute(&#x27;aria-labelledby&#x27;,&#x27;layoutChoicesTitle&#x27;);
-const layoutDisclosure = document.createElement(&#x27;details&#x27;);
-layoutDisclosure.id = &#x27;layoutDisclosure&#x27;;
-layoutDisclosure.innerHTML = &#x27;&lt;summary class=&quot;settings-title&quot; id=&quot;layoutChoicesTitle&quot;&gt;Компоновка окна&lt;/summary&gt;&#x27;;
-layoutDisclosure.append(layoutChoices);
-layoutDisclosure.addEventListener(&#x27;toggle&#x27;, () =&gt; {
-  st.previewLayout = layoutDisclosure.open;
-  render();
-});
-layoutChoices.addEventListener(&#x27;click&#x27;, event =&gt; {
-  if (st.previewLayout || !event.target.closest(&#x27;.df-radio.is-on&#x27;)) return;
-  st.previewLayout = true;
-  render();
-});
 const toolbarOptions = document.createElement(&#x27;div&#x27;);
 toolbarOptions.id = &#x27;toolbar-options&#x27;;
 toolbarOptions.className = &#x27;df-card&#x27;;
-toolbarOptions.append(settingsCard, layoutDisclosure);
+toolbarOptions.append(settingsCard);
 frame.panel.firstElementChild.append(toolbarOptions);
 
 const currentBackground = settingsCard.querySelector(&#x27;[data-background=&quot;current&quot;]&#x27;);
@@ -3159,7 +3141,6 @@ settingsCard.addEventListener(&#x27;click&#x27;, e =&gt; {
 });
 
 function syncPanel(){
-  layoutControl.select(st.reading ?? st.layout, null, true);
   const reading = Boolean(st.reading);
   const selectedBackground = st.mode === &#x27;header&#x27; ? st.color : st.mode;
   currentBackground.disabled = reading;
