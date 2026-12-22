@@ -2196,6 +2196,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   .mode-header .sheet-tb,.mode-grey .tb-strip:not(:has(.with-backing)){
     padding:var(--toolbar-padding) 0 var(--toolbar-padding) var(--toolbar-padding);
   }
+  .mode-header .sheet-tb:has(&gt; .ftb){padding-left:var(--offset-offset_m,12px)}
   .win:not(.mode-current) .ftb:not(.with-backing),.win:not(.mode-current) .ftb .grp:not(.toolbar-cloud),.win:not(.mode-current) .htb.round .part{gap:var(--command-gap)}
   .win:not(.mode-current) .current-floating .sep{display:none}
   .win:not(.mode-current) .current-floating{
@@ -2443,6 +2444,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ftb .toolbar-cloud{height:var(--toolbar-cloud-height);gap:var(--toolbar-cloud-inset);padding:var(--toolbar-cloud-inset);border-radius:14px;background:var(--tb)}
   .ftb .toolbar-cloud:not(:has(&gt; :not(.cut))){display:none}
   .ftb .toolbar-cloud.merged{gap:var(--command-gap);padding-inline:6px}
+  .mode-grey .ftb.with-backing &gt; .toolbar-cloud.merged{padding-inline-start:var(--offset-offset_m,12px)}
   .ftb.with-backing &gt; .sep{
     margin-inline:calc(var(--command-gap) - var(--toolbar-cloud-gap) - var(--toolbar-cloud-inset))
   }
