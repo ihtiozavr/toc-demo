@@ -1911,6 +1911,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   --background-contrast-primary_color: #f6733c;
   --background-contrast-pale_color: #3333330d;
   --background-contrast-pale_hover_color: #3333331a;
+  --background-contrast-pale_active_color: #33333326;
+  --background-info_hover_background-color: #eeebff;
+  --background-info_active_background-color: #e1dbff;
+  --background-same-info_active_same_background-color: #d4ccff;
+  --background-hover_background-color: #f3f4f8;
+  --border-info_border-color: #7b62f8;
+  --icon-info_icon-color: #5a49ab;
+  --icon-icon-color: #333333;
+  --border-radius-border-radius_s: 8px;
+  --border-radius-border-radius_2xs: 4px;
   --extra-separator_color: #0000000a;
   --extra-unaccented_separator_color: #00000014;
   --extra-item_selected_color: #05121e;
@@ -2066,6 +2076,65 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ib:active{background:var(--background-contrast-pale_hover_color)}
   .mode-current .ftb .ib{border-radius:4px}
   .ib.on{background:rgba(123,98,248,.16);color:#5A49AB}
+  .current-tools{
+    --tool-hover:var(--background-contrast-pale_color);
+    --tool-selected:var(--background-contrast-pale_hover_color);
+    --tool-selected-hover:var(--background-contrast-pale_active_color);
+    font-family:var(--document-font);
+  }
+  .current-tools .ib{border-radius:var(--border-radius-border-radius_2xs)}
+  .current-tools .ib:is(:hover,:active){background:var(--tool-hover)}
+  .current-tools .ib[aria-pressed=&quot;true&quot;]{background:var(--tool-selected)}
+  .current-tools .ib[aria-pressed=&quot;true&quot;]:hover{background:var(--tool-selected-hover)}
+  .current-top .sep{width:1px;height:32px;flex-basis:1px}
+  .current-top .sep i{height:100%;background:var(--extra-separator_color)}
+  .current-style{
+    border:0;background:transparent;color:var(--text-text-color);
+    font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;justify-content:space-between;gap:4px;
+  }
+  .current-top .current-style{
+    width:150px;height:28px;padding:0;
+    border-bottom:1px solid var(--border-unaccented_border-color);
+  }
+  .current-top .current-style:is(:hover,[aria-expanded=&quot;true&quot;]){border-color:var(--icon-label_icon-color)}
+  .current-style svg{color:var(--icon-label_icon-color);flex:none}
+  .current-style[aria-expanded=&quot;true&quot;] svg{transform:rotate(180deg)}
+  .current-floating{
+    --tool-hover:var(--background-info_hover_background-color);
+    --tool-selected:var(--background-info_active_background-color);
+    --tool-selected-hover:var(--background-same-info_active_same_background-color);
+    position:absolute;z-index:1;display:flex;align-items:center;height:34px;
+    background:var(--background-info_background-color);
+    border:1px solid color-mix(in srgb,var(--border-info_border-color) 25%,transparent);
+    border-radius:var(--border-radius-border-radius_s);
+    box-shadow:0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d);
+  }
+  .current-floating .current-style{height:32px;padding:0 7px;border-radius:var(--border-radius-border-radius_s) 0 0 var(--border-radius-border-radius_s)}
+  .current-floating .current-style:is(:hover,[aria-expanded=&quot;true&quot;]){background:var(--tool-hover)}
+  .current-floating .ib{width:36px;border-radius:0;color:var(--icon-icon-color)}
+  .current-floating .ib:last-child{border-radius:0 var(--border-radius-border-radius_s) var(--border-radius-border-radius_s) 0}
+  .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
+  .current-floating .sep{width:5px;height:20px;display:grid;place-items:center;flex:none}
+  .current-floating .sep i{width:1px;height:100%;background:var(--extra-separator_color)}
+  .style-control{position:relative;flex:none}
+  .current-style-menu{
+    position:absolute;z-index:3;top:calc(100% + 4px);left:0;min-width:190px;
+    padding:4px;background:var(--background-background-color);
+    border-radius:var(--border-radius-border-radius_s);
+    box-shadow:0 0 var(--blur-shadow-blur_d) var(--color-shadow-color_d);
+  }
+  .current-style-menu button{
+    display:flex;align-items:center;gap:8px;width:100%;height:32px;
+    padding:0 8px;border:0;border-radius:var(--border-radius-border-radius_2xs);
+    background:none;color:var(--text-text-color);font:inherit;font-size:14px;
+    text-align:left;white-space:nowrap;cursor:pointer;
+  }
+  .current-style-menu button:hover{background:var(--background-hover_background-color)}
+  .current-style-menu button[aria-pressed=&quot;true&quot;]{background:var(--background-info_hover_background-color)}
+  .current-style-menu button svg{color:var(--icon-label_icon-color)}
+  .mode-current #currentHeading{font:var(--current-heading-font,var(--document-heading-1-font))}
+  .mode-current #currentSelection{background:var(--background-info_active_background-color)}
   .ib.round{border-radius:100px}
 
 
@@ -2331,10 +2400,11 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;div class=&quot;sheet&quot;&gt;
           &lt;div class=&quot;sheet-tb&quot; id=&quot;sheetTb&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;scroll&quot; id=&quot;scroll&quot;&gt;
+            &lt;div id=&quot;currentFloating&quot; class=&quot;current-tools current-floating hidden&quot; role=&quot;group&quot; aria-label=&quot;Плавающий тулбар&quot;&gt;&lt;/div&gt;
             &lt;div class=&quot;doc-body&quot; id=&quot;documentText&quot; contenteditable=&quot;true&quot; spellcheck=&quot;false&quot;&gt;
               &lt;h1&gt;Как нанять удаленного сотрудника&lt;/h1&gt;
               &lt;p&gt;Сегодня компании и соискатели все больше предпочитают удаленный формат работы. Но неправильно оформленная работа вне офиса приведет к штрафам. Какие документы подготовить и как обменяться ими с работником — рассказали в статье.&lt;/p&gt;
-              &lt;h2&gt;Что считается удаленной работой&lt;/h2&gt;
+              &lt;h2 id=&quot;currentHeading&quot;&gt;&lt;span id=&quot;currentSelection&quot;&gt;Что считается удаленной работой&lt;/span&gt;&lt;/h2&gt;
               &lt;p&gt;Трудовой кодекс понятия «удаленная работа» не содержит, он оперирует понятием «дистанционная работа». На практике используют и то, и другое, вкладывая в них один смысл.&lt;/p&gt;
               &lt;p&gt;При дистанционной работе сотрудник будет трудиться вне офиса или производства и будет работать там, где ему удобно. Получать задания и сдавать работу он может по электронной почте, телефону, через CRM‑системы.&lt;/p&gt;
               &lt;p&gt;В зависимости от своих потребностей работодатель может оформить работнику:&lt;/p&gt;
@@ -2649,6 +2719,14 @@ const ICONS = {
   widget:&#x27;&lt;path d=&quot;M17.0156 7.5H6.98438C5.89062 7.5 4.95312 7.89062 4.17188 8.67188C3.39062 9.45312 3 10.3906 3 11.4844C3 12.6094 3.39062 13.5625 4.17188 14.3438C4.95312 15.125 5.89062 15.5156 6.98438 15.5156H8.01562V16.5H6.98438C5.60938 16.5 4.4375 16.0156 3.46875 15.0469C2.5 14.0781 2.01562 12.8906 2.01562 11.4844C2.01562 10.1094 2.5 8.9375 3.46875 7.96875C4.4375 7 5.60938 6.51562 6.98438 6.51562H17.0156C18.3906 6.51562 19.5625 7 20.5312 7.96875C21.5 8.9375 21.9844 10.1094 21.9844 11.4844C21.9844 12.7031 21.6094 13.7656 20.8594 14.6719C20.1094 15.5781 19.1562 16.1562 18 16.4062V15.375C18.875 15.1562 19.5938 14.6875 20.1562 13.9688C20.7188 13.25 21 12.4219 21 11.4844C21 10.3906 20.6094 9.45312 19.8281 8.67188C19.0469 7.89062 18.1094 7.5 17.0156 7.5ZM11.1094 11.625C11.1719 11.5938 11.2188 11.5625 11.25 11.5312C11.3125 11.5 11.375 11.4844 11.4375 11.4844C11.5 11.4844 11.5469 11.5 11.5781 11.5312C11.6406 11.5625 11.6875 11.5938 11.7188 11.625V11.5781L16.8281 15.9375C16.9219 16 16.9844 16.1094 17.0156 16.2656C17.0156 16.3594 16.9688 16.4531 16.875 16.5469C16.8438 16.6094 16.8125 16.6562 16.7812 16.6875C16.75 16.6875 16.7031 16.6875 16.6406 16.6875L15.2344 16.9688L16.2188 19.125C16.25 19.1875 16.2656 19.25 16.2656 19.3125C16.2656 19.3438 16.25 19.4062 16.2188 19.5C16.1875 19.5938 16.1094 19.6562 15.9844 19.6875L14.3906 20.4375C14.3594 20.4688 14.2969 20.4844 14.2031 20.4844C14.1094 20.4844 14.0312 20.4688 13.9688 20.4375C13.9062 20.375 13.8438 20.3125 13.7812 20.25L12.8438 18.1406L11.7188 19.0312C11.6875 19.0625 11.6406 19.0938 11.5781 19.125C11.5469 19.125 11.5 19.125 11.4375 19.125C11.3125 19.125 11.2031 19.0781 11.1094 18.9844C11.0469 18.8906 11.0156 18.7812 11.0156 18.6562V11.9531C11.0156 11.8906 11.0156 11.8281 11.0156 11.7656C11.0469 11.7031 11.0781 11.6562 11.1094 11.625Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
   grid:&#x27;&lt;path d=&quot;M20.0156 4.5C20.5469 4.5 21 4.70312 21.375 5.10938C21.7812 5.48438 21.9844 5.95312 21.9844 6.51562V18.5156C21.9844 19.0781 21.7812 19.5625 21.375 19.9688C21 20.3438 20.5469 20.5312 20.0156 20.5312H3.98438C3.45312 20.5312 2.98438 20.3438 2.57812 19.9688C2.20312 19.5625 2.01562 19.0781 2.01562 18.5156V6.51562C2.01562 5.95312 2.20312 5.48438 2.57812 5.10938C2.98438 4.70312 3.45312 4.5 3.98438 4.5H20.0156ZM15.9844 5.53125V9.51562H21V6.51562C21 6.23438 20.8906 6 20.6719 5.8125C20.4844 5.625 20.2656 5.53125 20.0156 5.53125H15.9844ZM15 5.53125H9.98438V9.51562H15V5.53125ZM3.98438 5.53125C3.73438 5.53125 3.5 5.625 3.28125 5.8125C3.09375 6 3 6.23438 3 6.51562V18.5156C3 18.7969 3.09375 19.0312 3.28125 19.2188C3.5 19.4062 3.73438 19.5 3.98438 19.5H20.0156C20.2656 19.5 20.4844 19.4062 20.6719 19.2188C20.8906 19.0312 21 18.7969 21 18.5156V10.5H9.98438C9.73438 10.5 9.5 10.4062 9.28125 10.2188C9.09375 10.0312 9 9.79688 9 9.51562V5.53125H3.98438Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
   more:&#x27;&lt;path d=&quot;M8.01562 12.5156C8.01562 13.0469 7.8125 13.5156 7.40625 13.9219C7.03125 14.2969 6.5625 14.4844 6 14.4844C5.4375 14.4844 4.95312 14.2969 4.54688 13.9219C4.17188 13.5156 3.98438 13.0469 3.98438 12.5156C3.98438 11.9531 4.17188 11.4844 4.54688 11.1094C4.95312 10.7031 5.4375 10.5 6 10.5C6.5625 10.5 7.03125 10.7031 7.40625 11.1094C7.8125 11.4844 8.01562 11.9531 8.01562 12.5156ZM14.0156 12.5156C14.0156 13.0469 13.8125 13.5156 13.4062 13.9219C13.0312 14.2969 12.5625 14.4844 12 14.4844C11.4375 14.4844 10.9531 14.2969 10.5469 13.9219C10.1719 13.5156 9.98438 13.0469 9.98438 12.5156C9.98438 11.9531 10.1719 11.4844 10.5469 11.1094C10.9531 10.7031 11.4375 10.5 12 10.5C12.5625 10.5 13.0312 10.7031 13.4062 11.1094C13.8125 11.4844 14.0156 11.9531 14.0156 12.5156ZM20.0156 12.5156C20.0156 13.0469 19.8125 13.5156 19.4062 13.9219C19.0312 14.2969 18.5625 14.4844 18 14.4844C17.4375 14.4844 16.9531 14.2969 16.5469 13.9219C16.1719 13.5156 15.9844 13.0469 15.9844 12.5156C15.9844 11.9531 16.1719 11.4844 16.5469 11.1094C16.9531 10.7031 17.4375 10.5 18 10.5C18.5625 10.5 19.0312 10.7031 19.4062 11.1094C19.8125 11.4844 20.0156 11.9531 20.0156 12.5156Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  rule:&#x27;&lt;path d=&quot;M18.234 11.484Q18.516 11.531 18.727 11.766Q18.938 12.000 18.938 12.281Q18.938 12.609 18.727 12.820Q18.516 13.031 18.234 13.078L5.766 13.078Q5.484 13.031 5.273 12.820Q5.062 12.609 5.062 12.281Q5.062 12.000 5.273 11.766Q5.484 11.531 5.766 11.484Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  waveform:&#x27;&lt;path d=&quot;M2 9v6M6 6v12M10 2v20M14 5v14M18 8v8M22 10v4&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;,
+  heading1:&#x27;&lt;path d=&quot;M3.984 11.531L12.000 11.531L12.000 4.500L12.984 4.500L12.984 20.531L12.000 20.531L12.000 12.516L3.984 12.516L3.984 20.531L3.000 20.531L3.000 4.500L3.984 4.500ZM21.000 20.531L20.016 20.531L20.016 11.906L17.016 14.531L15.984 14.156L20.109 10.500L21.000 10.922Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  heading2:&#x27;&lt;path d=&quot;M3.000 11.531L11.016 11.531L11.016 4.500L12.000 4.500L12.000 20.531L11.016 20.531L11.016 12.516L3.000 12.516L3.000 20.531L2.016 20.531L2.016 4.500L3.000 4.500ZM15.984 14.531L15.000 14.531L15.000 13.734Q15.000 13.078 15.281 12.492Q15.562 11.906 16.055 11.461Q16.547 11.016 17.180 10.758Q17.812 10.500 18.516 10.500Q19.875 10.500 20.836 11.438Q21.797 12.375 21.797 13.734Q21.797 14.578 21.328 15.375Q20.812 16.172 19.922 17.062Q19.031 17.953 18.188 18.703Q18.047 18.797 17.484 19.219L17.016 19.500L21.984 19.500L21.984 20.531L15.516 20.531L15.188 19.594L15.234 19.594Q15.281 19.547 15.305 19.547Q15.328 19.547 15.375 19.500Q15.469 19.406 15.562 19.336Q15.656 19.266 15.797 19.125Q15.984 19.031 16.359 18.750Q16.828 18.469 17.414 17.977Q18.000 17.484 18.586 16.945Q19.172 16.406 19.664 15.844Q20.156 15.281 20.438 14.859Q20.578 14.625 20.695 14.344Q20.812 14.062 20.812 13.734Q20.812 12.797 20.133 12.164Q19.453 11.531 18.516 11.531Q17.578 11.531 16.781 12.164Q15.984 12.797 15.984 13.734Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  heading3:&#x27;&lt;path d=&quot;M3.000 11.531L11.016 11.531L11.016 4.500L12.000 4.500L12.000 20.531L11.016 20.531L11.016 12.516L3.000 12.516L3.000 20.531L2.016 20.531L2.016 4.500L3.000 4.500ZM17.203 13.500L15.984 13.500L15.984 13.312Q15.984 12.094 16.898 11.297Q17.812 10.500 18.984 10.500Q20.156 10.500 21.070 11.297Q21.984 12.094 21.984 13.312Q21.984 13.828 21.867 14.344Q21.750 14.859 21.422 15.234Q21.328 15.328 21.281 15.352Q21.234 15.375 21.188 15.469Q21.141 15.469 21.141 15.469Q21.141 15.516 21.094 15.516Q21.141 15.516 21.141 15.516Q21.141 15.562 21.188 15.562Q21.234 15.656 21.281 15.680Q21.328 15.703 21.422 15.797Q21.750 16.172 21.867 16.688Q21.984 17.203 21.984 17.719Q21.984 18.938 21.070 19.734Q20.156 20.531 18.984 20.531Q17.812 20.531 16.898 19.734Q15.984 18.938 15.984 17.719L15.984 17.531L17.203 17.531L17.203 17.719Q17.203 18.375 17.625 18.938Q18.047 19.500 18.984 19.500Q19.922 19.500 20.461 18.938Q21.000 18.375 21.000 17.719Q21.000 17.344 20.859 17.062Q20.719 16.781 20.578 16.547Q20.156 16.031 19.312 16.031L18.516 16.031L18.516 15.000L19.312 15.000Q20.156 15.000 20.578 14.484Q20.719 14.250 20.859 13.969Q21.000 13.688 21.000 13.312Q21.000 12.656 20.461 12.094Q19.922 11.531 18.984 11.531Q18.047 11.531 17.625 12.094Q17.203 12.656 17.203 13.312Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  heading4:&#x27;&lt;path d=&quot;M3.000 11.531L11.016 11.531L11.016 4.500L12.000 4.500L12.000 20.531L11.016 20.531L11.016 12.516L3.000 12.516L3.000 20.531L2.016 20.531L2.016 4.500L3.000 4.500ZM20.016 16.500L21.984 16.500L21.984 17.531L20.016 17.531L20.016 20.531L18.984 20.531L18.984 17.531L14.578 17.531Q14.250 17.531 14.062 17.203Q14.016 17.062 14.016 16.922Q14.016 16.734 14.109 16.594L19.125 10.734Q19.312 10.500 19.453 10.500Q19.547 10.500 19.594 10.547Q20.016 10.734 20.016 11.062ZM15.516 16.500L18.984 16.500L18.984 12.516Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  heading5:&#x27;&lt;path d=&quot;M3.000 11.531L11.016 11.531L11.016 4.500L12.000 4.500L12.000 20.531L11.016 20.531L11.016 12.516L3.000 12.516L3.000 20.531L2.016 20.531L2.016 4.500L3.000 4.500ZM21.516 10.500L21.516 11.531L16.500 11.531L16.125 13.828L19.078 13.828Q20.484 13.828 21.328 14.812Q21.984 15.750 21.984 17.203Q21.984 18.703 20.953 19.617Q19.922 20.531 18.516 20.531Q17.156 20.531 16.078 19.734Q15.000 18.938 15.000 17.719L15.000 17.531L16.172 17.531L16.172 17.719Q16.172 18.375 16.805 18.938Q17.438 19.500 18.516 19.500Q19.500 19.500 20.250 18.844Q21.000 18.188 21.000 17.203Q21.000 16.594 20.812 16.125Q20.625 15.656 20.391 15.375Q19.969 14.859 19.078 14.859L15.562 14.859Q15.328 14.859 15.141 14.672Q15.047 14.578 15.023 14.508Q15.000 14.438 15.000 14.297L15.609 10.969Q15.703 10.500 16.172 10.500Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+  paragraph:&#x27;&lt;path d=&quot;M18.422 4.500Q18.984 4.500 18.984 5.109L18.984 7.500Q18.984 8.016 18.516 8.016Q18.000 8.016 18.000 7.500L18.000 5.531L12.516 5.531L12.516 19.500L15.000 19.500Q15.516 19.500 15.516 20.016Q15.516 20.531 15.000 20.531L9.000 20.531Q8.484 20.531 8.484 20.016Q8.484 19.500 9.000 19.500L11.484 19.500L11.484 5.531L6.000 5.531L6.000 7.500Q6.000 8.016 5.484 8.016Q5.016 8.016 5.016 7.500L5.016 5.109Q5.016 4.500 5.578 4.500Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
   /* шапка */
   undo:&#x27;&lt;path d=&quot;M7.17188 8.45312H14.4844C15.9219 8.45312 17.0938 8.90625 18 9.8125C18.9375 10.6875 19.4062 11.8594 19.4062 13.3281C19.4062 13.9219 19.2969 14.5156 19.0781 15.1094C18.8594 15.6719 18.5469 16.1875 18.1406 16.6562C17.7344 17.125 17.2344 17.5156 16.6406 17.8281C16.0469 18.1094 15.3438 18.25 14.5312 18.25H7.21875C6.71875 18.25 6.46875 18 6.46875 17.5C6.46875 17 6.71875 16.75 7.21875 16.75H14.4844C15.5781 16.75 16.4062 16.4062 16.9688 15.7188C17.5625 15 17.875 14.2031 17.9062 13.3281C17.9062 12.2969 17.5938 11.4844 16.9688 10.8906C16.3438 10.2656 15.5156 9.95312 14.4844 9.95312H7.17188L8.8125 11.5938C9 11.75 9.09375 11.9219 9.09375 12.1094C9.09375 12.2656 9 12.4375 8.8125 12.625C8.65625 12.7812 8.46875 12.8594 8.25 12.8594C8.0625 12.8594 7.89062 12.7812 7.73438 12.625L4.64062 9.53125C4.54688 9.40625 4.5 9.28125 4.5 9.15625C4.5 9.03125 4.54688 8.92188 4.64062 8.82812L7.73438 5.73438C7.89062 5.57813 8.0625 5.5 8.25 5.5C8.46875 5.5 8.65625 5.57813 8.8125 5.73438C9 5.92188 9.09375 6.10938 9.09375 6.29688C9.09375 6.45312 9 6.625 8.8125 6.8125L7.17188 8.45312Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
   redo:&#x27;&lt;path d=&quot;M15.1875 6.8125C15.0312 6.65625 14.9531 6.48438 14.9531 6.29688C14.9531 6.07812 15.0312 5.89062 15.1875 5.73438C15.3438 5.57813 15.5156 5.5 15.7031 5.5C15.9219 5.5 16.1094 5.57813 16.2656 5.73438L19.3594 8.82812C19.4844 8.92188 19.5469 9.03125 19.5469 9.15625C19.5469 9.28125 19.4844 9.40625 19.3594 9.53125L16.2656 12.625C16.1094 12.7812 15.9219 12.8594 15.7031 12.8594C15.5156 12.8594 15.3438 12.7812 15.1875 12.625C15.0312 12.4688 14.9531 12.2969 14.9531 12.1094C14.9531 11.9219 15.0312 11.75 15.1875 11.5938L16.8281 9.95312H9.51562C8.48438 9.95312 7.65625 10.2656 7.03125 10.8906C6.40625 11.4844 6.09375 12.2969 6.09375 13.3281C6.125 14.2031 6.42188 15 6.98438 15.7188C7.57812 16.4062 8.42188 16.75 9.51562 16.75H16.7812C17.2812 16.75 17.5312 17 17.5312 17.5C17.5312 18 17.2812 18.25 16.7812 18.25H9.46875C8.6875 18.25 7.98438 18.1094 7.35938 17.8281C6.76562 17.5156 6.26562 17.125 5.85938 16.6562C5.45312 16.1875 5.14062 15.6719 4.92188 15.1094C4.70312 14.5156 4.59375 13.9219 4.59375 13.3281C4.59375 11.8594 5.04688 10.6875 5.95312 9.8125C6.89062 8.90625 8.07812 8.45312 9.51562 8.45312H16.8281L15.1875 6.8125Z&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
@@ -2711,6 +2789,78 @@ const hdrHTML = (center, reader, canSwitchMode) =&gt; `
 
 const toolbarToggle = (expanded = false) =&gt; `&lt;button type=&quot;button&quot; class=&quot;ib act pin-btn${expanded ? &#x27; collapse-b&#x27; : &#x27;&#x27;}&quot; aria-label=&quot;${expanded ? &#x27;Открепить тулбар&#x27; : &#x27;Закрепить тулбар&#x27;}&quot; data-tip=&quot;${expanded ? &#x27;Открепить тулбар&#x27; : &#x27;Закрепить тулбар&#x27;}&quot;&gt;${ic(&#x27;chevDown&#x27;)}&lt;/button&gt;`;
 
+const currentTextStyles = [
+  [&#x27;Заголовок 1&#x27;, &#x27;heading1&#x27;, &#x27;var(--document-heading-1-font)&#x27;],
+  [&#x27;Заголовок 2&#x27;, &#x27;heading2&#x27;, &#x27;var(--document-heading-2-font)&#x27;],
+  [&#x27;Заголовок 3&#x27;, &#x27;heading3&#x27;, &#x27;var(--document-heading-3-font)&#x27;],
+  [&#x27;Заголовок 4&#x27;, &#x27;heading4&#x27;, &#x27;var(--document-heading-4-font)&#x27;],
+  [&#x27;Заголовок 5&#x27;, &#x27;heading5&#x27;, &#x27;var(--document-heading-5-font)&#x27;],
+  [&#x27;Текст основной&#x27;, &#x27;paragraph&#x27;, &#x27;var(--document-body-font)&#x27;],
+  [&#x27;Подпись к рисунку&#x27;, &#x27;paragraph&#x27;, &#x27;var(--document-caption-font)&#x27;],
+  [&#x27;Текст крупный&#x27;, &#x27;paragraph&#x27;, &#x27;400 20px/26px var(--document-font)&#x27;],
+];
+const currentFormats = [
+  [&#x27;B&#x27;,&#x27;Жирный&#x27;], [&#x27;I&#x27;,&#x27;Курсив&#x27;], [&#x27;U&#x27;,&#x27;Подчёркнутый&#x27;], [&#x27;S&#x27;,&#x27;Зачёркнутый&#x27;],
+];
+const currentColors = [[&#x27;color&#x27;,&#x27;Цвет текста&#x27;,32], [&#x27;marker&#x27;,&#x27;Выделение цветом&#x27;,32]];
+const currentInsert = [
+  [&#x27;ul&#x27;,&#x27;Маркированный список&#x27;], [&#x27;ol&#x27;,&#x27;Нумерованный список&#x27;], [&#x27;check&#x27;,&#x27;Чек-лист&#x27;],
+  [&#x27;img&#x27;,&#x27;Изображение&#x27;], [&#x27;link&#x27;,&#x27;Ссылка&#x27;], [&#x27;table&#x27;,&#x27;Таблица&#x27;], [&#x27;cols&#x27;,&#x27;Колонки&#x27;],
+  [&#x27;emoji&#x27;,&#x27;Эмодзи&#x27;], [&#x27;code&#x27;,&#x27;Блок кода&#x27;], [&#x27;info&#x27;,&#x27;Инфоблок&#x27;], [&#x27;toc&#x27;,&#x27;Оглавление&#x27;],
+  [&#x27;quote&#x27;,&#x27;Цитата&#x27;], [&#x27;block&#x27;,&#x27;Блок&#x27;], [&#x27;field&#x27;,&#x27;Поле&#x27;], [&#x27;widget&#x27;,&#x27;Виджет&#x27;],
+  [&#x27;grid&#x27;,&#x27;Таблица-виджет&#x27;], [&#x27;rule&#x27;,&#x27;Горизонтальная линия&#x27;],
+];
+const currentMore = [&#x27;more&#x27;,&#x27;Открыть меню&#x27;];
+const currentVoice = [&#x27;waveform&#x27;,&#x27;Диктовка&#x27;];
+
+const currentTool = ([icon, label, size = 24], extra = &#x27;&#x27;) =&gt;
+  `&lt;button type=&quot;button&quot; class=&quot;ib${extra}&quot; aria-label=&quot;${label}&quot; data-tip=&quot;${label}&quot;${icon === &#x27;B&#x27; ? &#x27; aria-pressed=&quot;true&quot;&#x27; : &#x27;&#x27;}&gt;${ic(icon, size)}&lt;/button&gt;`;
+const currentGroup = tools =&gt; `&lt;div class=&quot;grp&quot;&gt;${tools}&lt;/div&gt;`;
+const currentSeparator = &#x27;&lt;span class=&quot;sep&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&#x27;;
+const currentStyleControl = floating =&gt; {
+  const menuId = floating ? &#x27;floatingStyleMenu&#x27; : &#x27;topStyleMenu&#x27;;
+  const options = currentTextStyles.map(([label, icon], index) =&gt;
+    `&lt;button type=&quot;button&quot; data-text-style=&quot;${index}&quot; aria-pressed=&quot;${st.textStyle === index}&quot;&gt;${floating ? ic(icon) : &#x27;&#x27;}${label}&lt;/button&gt;`
+  ).join(&#x27;&#x27;);
+  return `&lt;div class=&quot;style-control&quot;&gt;
+    &lt;button class=&quot;current-style&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;${menuId}&quot;&gt;&lt;span&gt;${currentTextStyles[st.textStyle][0]}&lt;/span&gt;${ic(&#x27;chevDown&#x27;,16)}&lt;/button&gt;
+    &lt;div class=&quot;current-style-menu hidden&quot; id=&quot;${menuId}&quot; role=&quot;group&quot; aria-label=&quot;Стиль текста&quot;&gt;${options}&lt;/div&gt;
+  &lt;/div&gt;`;
+};
+
+function currentToolbar() {
+  const groups = [
+    currentGroup([...currentFormats, [&#x27;code&#x27;,&#x27;Строчный код&#x27;]].map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;)),
+    currentGroup(currentColors.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;)),
+    currentTool([&#x27;align&#x27;,&#x27;Выравнивание&#x27;,26]),
+    currentGroup(currentInsert.map(tool =&gt; currentTool(tool, &#x27; lb&#x27;)).join(&#x27;&#x27;)),
+    currentGroup([currentVoice, [&#x27;ai&#x27;,&#x27;Нейросеть&#x27;], currentMore].map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;)),
+  ];
+  return `&lt;div class=&quot;ftb current-tools current-top&quot; role=&quot;group&quot; aria-label=&quot;Верхний тулбар&quot;&gt;
+    ${[currentStyleControl(false), ...groups].join(currentSeparator)}
+  &lt;/div&gt;`;
+}
+
+function currentFloatingToolbar() {
+  return [
+    currentStyleControl(true),
+    currentFormats.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
+    currentColors.map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
+    [[&#x27;link&#x27;,&#x27;Ссылка&#x27;], currentVoice, currentMore].map(tool =&gt; currentTool(tool)).join(&#x27;&#x27;),
+  ].join(currentSeparator);
+}
+
+function positionCurrentFloatingToolbar() {
+  const toolbar = $(&#x27;currentFloating&#x27;);
+  const scroll = $(&#x27;scroll&#x27;);
+  const viewport = scroll.getBoundingClientRect();
+  const scale = viewport.width / scroll.offsetWidth;
+  const selection = $(&#x27;currentSelection&#x27;).getBoundingClientRect();
+  const left = (selection.left - viewport.left) / scale - toolbar.offsetWidth / 2;
+  toolbar.style.left = `${Math.max(8, left)}px`;
+  toolbar.style.top = `${scroll.scrollTop + (selection.top - viewport.top) / scale - toolbar.offsetHeight - 10}px`;
+}
+
 /* ---------- Полный тулбар (по макету) ---------- */
 function fullToolbar(withCollapse, backing = false){
   const divider = (adaptive = false) =&gt; `&lt;div class=&quot;sep${adaptive ? &#x27; t-x&#x27; : &#x27;&#x27;}&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;`;
@@ -2761,7 +2911,7 @@ scope.getElementById(&#x27;railR&#x27;).innerHTML = `
 scope.getElementById(&#x27;toc&#x27;).innerHTML = [20,20,20,16,16,16,20,20,20,16,12,16].map(w=&gt;`&lt;i style=&quot;width:${w}px&quot;&gt;&lt;/i&gt;`).join(&#x27;&#x27;);
 
 /* ---------- Состояние ---------- */
-const st = { layout:&#x27;current&#x27;, reading:null, mode:&#x27;header&#x27;, color:&#x27;grey&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:false, tocPinned:false, widPinned:false };
+const st = { layout:&#x27;current&#x27;, reading:null, mode:&#x27;current&#x27;, textStyle:0, color:&#x27;grey&#x27;, backing:false, collapse:{ current:false, header:true, nobg:false }, pinned:false, tocPinned:false, widPinned:false };
 
 const $ = id =&gt; scope.getElementById(id);
 const canSwitchDocumentMode = () =&gt; st.layout === &#x27;current&#x27; &amp;&amp; (!st.reading || st.reading === &#x27;current&#x27;);
@@ -2775,7 +2925,7 @@ function render(){
   if (reader) win.dataset.read = reader;
   else delete win.dataset.read;
   win.classList.toggle(&#x27;toolbar-no-bg&#x27;, !reader &amp;&amp; st.mode === &#x27;nobg&#x27;);
-  $(&#x27;documentText&#x27;).contentEditable = String(!reader);
+  $(&#x27;documentText&#x27;).contentEditable = String(!reader &amp;&amp; st.mode !== &#x27;current&#x27;);
   $(&#x27;editItems&#x27;).classList.toggle(&#x27;hidden&#x27;, Boolean(reader));
   $(&#x27;readItems&#x27;).classList.toggle(&#x27;hidden&#x27;, !reader);
   win.classList.remove(&#x27;mode-current&#x27;,&#x27;mode-grey&#x27;,&#x27;mode-header&#x27;,&#x27;tbc-grey&#x27;,&#x27;tbc-violet&#x27;,&#x27;tbc-none&#x27;);
@@ -2795,7 +2945,7 @@ function render(){
     badge=({current:&#x27;Как сейчас&#x27;,nobg:&#x27;Без фона&#x27;}[st.mode])+&#x27; · свёрнут в шапку&#x27;;
   } else if(st.mode===&#x27;current&#x27;){
     win.classList.add(&#x27;mode-current&#x27;);
-    sheetTb.classList.remove(&#x27;hidden&#x27;); sheetTb.innerHTML=fullToolbar(coll);
+    sheetTb.classList.remove(&#x27;hidden&#x27;); sheetTb.innerHTML=currentToolbar();
     badge=&#x27;Как сейчас&#x27;+(coll?&#x27; · развёрнут&#x27;:&#x27;&#x27;);
   } else if (st.mode === &#x27;nobg&#x27;) {
     win.classList.add(&#x27;mode-grey&#x27;);
@@ -2826,6 +2976,12 @@ function render(){
   sheetTb.classList.toggle(&#x27;scrolled&#x27;, !sheetTb.classList.contains(&#x27;hidden&#x27;) &amp;&amp; scrolled);
   strip.classList.toggle(&#x27;scrolled&#x27;, scrolled);
   win.classList.toggle(&#x27;is-scrolled&#x27;, scrolled);
+
+  const floating = $(&#x27;currentFloating&#x27;);
+  const showFloating = win.classList.contains(&#x27;mode-current&#x27;);
+  floating.classList.toggle(&#x27;hidden&#x27;, !showFloating);
+  floating.innerHTML = showFloating ? currentFloatingToolbar() : &#x27;&#x27;;
+  if (showFloating) positionCurrentFloatingToolbar();
 
   syncPanel();
 
@@ -2964,11 +3120,37 @@ $(&#x27;hdr&#x27;).addEventListener(&#x27;click&#x27;, e =&gt; {
   render();
   $(&#x27;documentMode&#x27;).focus({ preventScroll:true });
 });
+scope.addEventListener(&#x27;click&#x27;, event =&gt; {
+  const trigger = event.target.closest(&#x27;.current-style&#x27;);
+  const option = event.target.closest(&#x27;[data-text-style]&#x27;);
+  for (const button of scope.querySelectorAll(&#x27;.current-style&#x27;)) {
+    const open = button === trigger &amp;&amp; button.getAttribute(&#x27;aria-expanded&#x27;) === &#x27;false&#x27;;
+    button.setAttribute(&#x27;aria-expanded&#x27;, open);
+    $(button.getAttribute(&#x27;aria-controls&#x27;)).classList.toggle(&#x27;hidden&#x27;, !open);
+  }
+  if (!option) return;
+  st.textStyle = Number(option.dataset.textStyle);
+  const [label, , font] = currentTextStyles[st.textStyle];
+  $(&#x27;currentHeading&#x27;).style.setProperty(&#x27;--current-heading-font&#x27;, font);
+  for (const button of scope.querySelectorAll(&#x27;.current-style&#x27;)) button.firstElementChild.textContent = label;
+  for (const choice of scope.querySelectorAll(&#x27;[data-text-style]&#x27;)) {
+    choice.setAttribute(&#x27;aria-pressed&#x27;, Number(choice.dataset.textStyle) === st.textStyle);
+  }
+  option.closest(&#x27;.style-control&#x27;).querySelector(&#x27;.current-style&#x27;).focus({preventScroll:true});
+  positionCurrentFloatingToolbar();
+});
+scope.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+  if (event.key !== &#x27;Escape&#x27;) return;
+  const open = scope.querySelector(&#x27;.current-style[aria-expanded=&quot;true&quot;]&#x27;);
+  if (!open) return;
+  open.click();
+  open.focus({preventScroll:true});
+});
 $(&#x27;win&#x27;).addEventListener(&#x27;mousedown&#x27;, e =&gt; {
   const b = e.target.closest(&#x27;.ib&#x27;); if(!b) return;
   e.preventDefault();
   if(b.classList.contains(&#x27;pin-btn&#x27;)){ st.pinned=!st.pinned; render(); return; }
-  if(b.classList.contains(&#x27;tog&#x27;)) b.classList.toggle(&#x27;on&#x27;);
+  if(!b.closest(&#x27;.current-tools&#x27;) &amp;&amp; b.classList.contains(&#x27;tog&#x27;)) b.classList.toggle(&#x27;on&#x27;);
 });
 $(&#x27;scroll&#x27;).addEventListener(&#x27;scroll&#x27;, e =&gt; { const on=e.target.scrollTop&gt;4; $(&#x27;sheetTb&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;strip&#x27;).classList.toggle(&#x27;scrolled&#x27;, on); $(&#x27;win&#x27;).classList.toggle(&#x27;is-scrolled&#x27;, on); });
 
@@ -2977,9 +3159,9 @@ $(&#x27;scroll&#x27;).addEventListener(&#x27;scroll&#x27;, e =&gt; { const on=e.
 function fitFtb(f){
   if(!f) return;
   f.querySelectorAll(&#x27;.t-x,.lb&#x27;).forEach(e=&gt;e.classList.remove(&#x27;cut&#x27;));
-  const aa=f.querySelector(&#x27;.aa-b&#x27;); aa.classList.add(&#x27;cut&#x27;);
+  const aa=f.querySelector(&#x27;.aa-b&#x27;); aa?.classList.add(&#x27;cut&#x27;);
   const over=()=&gt;f.scrollWidth&gt;f.clientWidth+1;
-  if(over()){ f.querySelectorAll(&#x27;.t-x&#x27;).forEach(e=&gt;e.classList.add(&#x27;cut&#x27;)); aa.classList.remove(&#x27;cut&#x27;); }
+  if(aa &amp;&amp; over()){ f.querySelectorAll(&#x27;.t-x&#x27;).forEach(e=&gt;e.classList.add(&#x27;cut&#x27;)); aa.classList.remove(&#x27;cut&#x27;); }
   const l=[...f.querySelectorAll(&#x27;.lb&#x27;)]; let i=l.length-1;
   while(over() &amp;&amp; i&gt;=0){ l[i].classList.add(&#x27;cut&#x27;); i--; }
 }
