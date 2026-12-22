@@ -2080,7 +2080,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ib:not(.it):hover{background:var(--background-contrast-pale_color)}
   .ib:active{background:var(--background-contrast-pale_hover_color)}
   .mode-current .ftb .ib{border-radius:4px}
-  .ib.on{background:rgba(123,98,248,.16);color:#5A49AB}
+  .ib.on,
+  :where(.win:is(.mode-grey,.mode-header) :is(.ftb,.htb:not([data-current]))) .ib.on:hover:not(:active){background:rgba(123,98,248,.16);color:#5A49AB}
   .win:is(.mode-grey,.mode-header:not(.tbc-violet)) .ftb .ib.on[data-tip=&quot;Жирный&quot;]{background-color:rgba(51,51,51,.10);color:var(--ico)}
   .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(:hover,:active){
     background-color:var(--background-info_hover_background-color);
@@ -2089,7 +2090,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     background-color:var(--background-info_active_background-color);
     color:var(--icon-info_icon-color);
   }
-  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):hover{
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):hover:active{
     background-color:var(--background-same-info_active_same_background-color);
   }
   .current-tools{
@@ -2139,6 +2140,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   .current-floating .ib{width:36px;border-radius:0;color:var(--icon-icon-color)}
   .current-floating .ib:last-child{border-radius:0 var(--border-radius-border-radius_s) var(--border-radius-border-radius_s) 0}
   .current-floating .ib[aria-pressed=&quot;true&quot;]{color:var(--icon-info_icon-color)}
+  .win:is(.mode-grey,.mode-header:not(:has(.htb[data-current]))) .current-floating .ib[aria-pressed=&quot;true&quot;]:hover:not(:active){background:var(--tool-selected)}
   .current-floating .sep{width:5px;height:20px;display:grid;place-items:center;flex:none}
   .current-floating .sep i{width:1px;height:100%;background:var(--extra-separator_color)}
   .style-control{position:relative;flex:none}
