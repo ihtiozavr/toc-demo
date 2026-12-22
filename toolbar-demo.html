@@ -2081,6 +2081,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   .ib:active{background:var(--background-contrast-pale_hover_color)}
   .mode-current .ftb .ib{border-radius:4px}
   .ib.on{background:rgba(123,98,248,.16);color:#5A49AB}
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(:hover,:active){
+    background-color:var(--background-info_hover_background-color);
+  }
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
+    background-color:var(--background-info_active_background-color);
+    color:var(--icon-info_icon-color);
+  }
+  .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]):hover{
+    background-color:var(--background-same-info_active_same_background-color);
+  }
   .current-tools{
     --tool-hover:var(--background-contrast-pale_color);
     --tool-selected:var(--background-contrast-pale_hover_color);
