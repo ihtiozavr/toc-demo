@@ -2453,6 +2453,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     margin-inline-start:calc(var(--command-gap) - var(--toolbar-cloud-gap) - 6px)
   }
   .ftb .toolbar-cloud.merged &gt; .grp{display:contents}
+  .mode-grey .ftb.with-backing:not(:has(.collapse-b)) &gt; .toolbar-cloud{
+    --cloud-padding:var(--offset-offset_3xs,2px);
+    gap:var(--command-gap);
+    padding:var(--cloud-padding);
+    border-radius:calc(var(--border-radius-border-radius_m,12px) + var(--cloud-padding));
+  }
+  .mode-grey .ftb.with-backing:not(:has(.collapse-b)) &gt; .toolbar-cloud &gt; .sep{display:none}
   .mode-grey .toolbar-cloud .style-dd{left:0;margin-bottom:0}
 
 
