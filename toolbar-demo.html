@@ -1902,6 +1902,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   --icon-contrast_icon-color: #ffffff;
   --icon-primary_icon-color: #f47843;
   --icon-secondary_icon-color: #656c87;
+  --icon-secondary_hover_icon-color: #1e5391;
   --icon-label_icon-color: #8991a9;
   --border-border-color: #eaeaea;
   --border-unaccented_border-color: #d2d6da;
@@ -2085,6 +2086,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   .win:is(.mode-grey,.mode-header:not(.tbc-violet)) .ftb .ib.on[data-tip=&quot;Жирный&quot;]{background-color:rgba(51,51,51,.10);color:var(--ico)}
   .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(:hover,:active){
     background-color:var(--background-info_hover_background-color);
+  }
+  .win:not(.mode-current) .htb .pin-btn:not(.collapse-b):hover:not(:active){
+    background-color:transparent;
+    color:var(--icon-secondary_hover_icon-color);
   }
   .win.mode-header.tbc-violet :is(.ftb,.htb) .ib:is(.on,[aria-pressed=&quot;true&quot;]){
     background-color:var(--background-info_active_background-color);
